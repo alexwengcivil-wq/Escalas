@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Escala da Acolhida - Paróquia São Cristóvão | Bauru - SP (v1.2)</title>
+<style>
+  /* =========================================================
+     1. ESTILOS GERAIS E TEMA ESCURO PROFISSIONAL (PADRÃO)
+     ========================================================= */
+  :root {
+    --bg-main: #0B1220;
+    --bg-surface: #111A2E;
+    --bg-card: #172036;
+    --bg-hover: #1E2942;
+    --border-color: #26334D;
+    --primary: #3B82F6;
+    --primary-hover: #2563EB;
+    --accent: #06B6D4;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --text-main: #F1F5F9;
+    --text-muted: #94A3B8;
+    --radius: 10px;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* =========================================================
+     2. BARRA LATERAL (NAVEGAÇÃO)
+     ========================================================= */
+  .sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #0E172A 0%, #111A2E 100%);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 8px 18px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 18px;
+  }
+
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563EB, #06B6D4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+  }
+
+  .brand-text h1 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+  }
+
+  .brand-text span {
+    font-size: 11.5px;
+    color: var(--accent);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .nav-group-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding: 8px 10px 6px;
+    font-weight: 700;
+  }
+
+  .nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+    margin-bottom: 4px;
+  }
+
+  .nav-btn:hover {
+    background-color: var(--bg-hover);
+    color: #fff;
+  }
+
+  .nav-btn.active {
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.22), rgba(6, 182, 212, 0.12));
+    color: #fff;
+    font-weight: 600;
+    border-left: 3px solid var(--accent);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* =========================================================
+     3. ÁREA PRINCIPAL E CABEÇALHO
+     ========================================================= */
+  .main-content {
+    margin-left: 260px;
+    flex: 1;
+    padding: 24px 28px;
+    max-width: calc(100vw - 260px);
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .topbar h2 {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .topbar p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* =========================================================
+     4. BOTÕES, CARTÕES E KPIs
+     ========================================================= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .btn-primary {
+    background-color: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background-color: var(--primary-hover); }
+
+  .btn-success {
+    background-color: var(--success);
+    color: #06281E;
+  }
+  .btn-success:hover { filter: brightness(1.08); }
+
+  .btn-warning {
+    background-color: var(--warning);
+    color: #271700;
+  }
+  .btn-warning:hover { filter: brightness(1.08); }
+
+  .btn-danger {
+    background-color: rgba(239, 68, 68, 0.16);
+    color: #FCA5A5;
+    border-color: rgba(239, 68, 68, 0.35);
+  }
+  .btn-danger:hover { background-color: var(--danger); color: #fff; }
+
+  .btn-outline {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border-color: var(--border-color);
+  }
+  .btn-outline:hover { background-color: var(--bg-hover); }
+
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .kpi-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .kpi-card .label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+
+  .kpi-card .value {
+    font-size: 26px;
+    font-weight: 800;
+    margin-top: 6px;
+    color: #fff;
+  }
+
+  .kpi-card .sub {
+    font-size: 12px;
+    color: var(--accent);
+    margin-top: 4px;
+  }
+
+  .card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     5. FORMULÁRIOS E MODO DE TROCA
+     ========================================================= */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    align-items: end;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .form-control {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .form-control:focus {
+    border-color: var(--accent);
+  }
+
+  .form-control[readonly] {
+    background-color: #0E1626;
+    color: var(--accent);
+    font-weight: 700;
+    cursor: not-allowed;
+  }
+
+  .mode-switch-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .mode-card {
+    background-color: var(--bg-main);
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: left;
+  }
+
+  .mode-card:hover {
+    border-color: var(--accent);
+  }
+
+  .mode-card.active {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(59, 130, 246, 0.15));
+    border-color: var(--accent);
+  }
+
+  .mode-card strong {
+    display: block;
+    font-size: 13.5px;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+
+  .mode-card span {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .swap-preview-box {
+    background-color: #0E172A;
+    border: 1px dashed var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* =========================================================
+     6. TABELAS GERAIS E QUADRO DA ESCALA (MODELO PARÓQUIA)
+     ========================================================= */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+  }
+
+  th {
+    background-color: var(--bg-card);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.025);
+  }
+
+  /* Quadro Visual Estilo Imagem (Escala da Acolhida) */
+  .escala-board {
+    border: 2px solid #475569;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #131C31;
+  }
+
+  .escala-banner {
+    background: linear-gradient(90deg, #1E3A8A, #1D4ED8);
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 2px solid #475569;
+  }
+
+  .escala-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .escala-table th {
+    background-color: #1E293B;
+    color: #F8FAFC;
+    text-align: center;
+    border: 1px solid #334155;
+    padding: 9px 6px;
+    font-size: 12px;
+  }
+
+  .escala-table td {
+    border: 1px solid #334155;
+    text-align: center;
+    padding: 7px 6px;
+    vertical-align: middle;
+    font-size: 12.5px;
+  }
+
+  /* Cores por Horário inspiradas na imagem de referência */
+  tr.row-17h td.col-meta { background-color: rgba(59, 130, 246, 0.22); color: #93C5FD; font-weight: 700; }
+  tr.row-10h td.col-meta { background-color: rgba(16, 185, 129, 0.20); color: #6EE7B7; font-weight: 700; }
+  tr.row-12h15 td.col-meta { background-color: rgba(245, 158, 11, 0.18); color: #FCD34D; font-weight: 700; }
+  tr.row-19h td.col-meta { background-color: rgba(236, 72, 153, 0.18); color: #F9A8D4; font-weight: 700; }
+  tr.row-especial td.col-meta { background-color: rgba(168, 85, 247, 0.22); color: #D8B4FE; font-weight: 700; }
+
+  .slot-cell {
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 5px 4px;
+    transition: background 0.15s, transform 0.1s;
+    min-height: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .slot-cell:hover {
+    background-color: rgba(6, 182, 212, 0.18);
+    outline: 1px dashed var(--accent);
+  }
+
+  .slot-role {
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .slot-person {
+    font-weight: 600;
+    color: #F8FAFC;
+    line-height: 1.25;
+  }
+
+  .slot-empty {
+    color: #64748B;
+    font-style: italic;
+    font-size: 11.5px;
+  }
+
+  .badge-sub {
+    display: inline-block;
+    background-color: rgba(245, 158, 11, 0.22);
+    color: #FBBF24;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .badge-swap {
+    display: inline-block;
+    background-color: rgba(6, 182, 212, 0.20);
+    color: #22D3EE;
+    border: 1px solid rgba(6, 182, 212, 0.45);
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .badge-code {
+    background-color: rgba(6, 182, 212, 0.15);
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .escala-notes {
+    padding: 14px 18px;
+    background-color: #0F172A;
+    border-top: 2px solid #334155;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  .escala-notes h4 {
+    color: var(--accent);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+
+  .escala-footer-parish {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 18px;
+    background-color: #0B1220;
+    border-top: 1px solid #334155;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .alert-banner-conflict {
+    background-color: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: #FCA5A5;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  /* =========================================================
+     7. ABAS E MODAL
+     ========================================================= */
+  .tab-section { display: none; }
+  .tab-section.active { display: block; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 20, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 520px;
+    padding: 22px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #1E293B;
+    border-left: 4px solid var(--success);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+    max-width: 440px;
+  }
+
+  .toast.error {
+    border-left-color: var(--danger);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* =========================================================
+     8. RESPONSIVO E IMPRESSÃO / PDF LIMPO
+     ========================================================= */
+  @media (max-width: 900px) {
+    .sidebar {
+      position: static;
+      width: 100%;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 12px;
+    }
+    body { flex-direction: column; }
+    .main-content { margin-left: 0; max-width: 100%; padding: 16px; }
+    .sidebar-footer { margin-top: 0; border-top: none; flex-direction: row; }
+    .mode-switch-group { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    .sidebar, .topbar-actions, .no-print { display: none !important; }
+    .main-content { margin-left: 0 !important; max-width: 100% !important; padding: 0 !important; }
+    .card, .escala-board { background: #fff !important; color: #000 !important; border: 1.5px solid #000 !important; box-shadow: none !important; }
+    .escala-banner { background: #E2E8F0 !important; color: #000 !important; border-bottom: 1.5px solid #000 !important; }
+    .escala-table th { background: #F1F5F9 !important; color: #000 !important; border: 1px solid #000 !important; }
+    .escala-table td { border: 1px solid #000 !important; color: #000 !important; padding: 4px !important; font-size: 10.5px !important; }
+    tr.row-17h td.col-meta { background: #DBEAFE !important; color: #000 !important; }
+    tr.row-10h td.col-meta { background: #DCFCE7 !important; color: #000 !important; }
+    tr.row-12h15 td.col-meta { background: #FEF9C3 !important; color: #000 !important; }
+    tr.row-19h td.col-meta { background: #FCE7F3 !important; color: #000 !important; }
+    tr.row-especial td.col-meta { background: #F3E8FF !important; color: #000 !important; }
+    .slot-person { color: #000 !important; }
+    .slot-role { color: #1E3A8A !important; }
+    .escala-notes, .escala-footer-parish { background: #fff !important; color: #000 !important; border-top: 1px solid #000 !important; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- BARRA LATERAL -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">✝</div>
+      <div class="brand-text">
+        <h1>Pastoral da Acolhida</h1>
+        <span>Paróquia São Cristóvão • v1.2</span>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Navegação</div>
+    <button class="nav-btn active" onclick="switchTab('escala', this)">📅 Quadro da Escala</button>
+    <button class="nav-btn" onclick="switchTab('pessoas', this)">👥 Cadastro de Agentes</button>
+    <button class="nav-btn" onclick="switchTab('missas', this)">⛪ Cadastro de Missas</button>
+    <button class="nav-btn" onclick="switchTab('substituicoes', this)">🔄 Substituições / Trocas</button>
+
+    <div class="sidebar-footer">
+      <button class="btn btn-outline btn-sm" onclick="exportBackupJSON()">💾 Exportar Backup (.json)</button>
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('importFile').click()">📂 Importar Backup</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackupJSON(event)" />
+      <button class="btn btn-danger btn-sm" onclick="resetToDefault()">↺ Restaurar Padrão Dez/26</button>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <h2 id="pageTitle">Quadro da Escala da Acolhida</h2>
+        <p id="pageSubtitle">Paróquia São Cristóvão • Bauru - SP • Troca de missas entre agentes e bloqueio de duplicidade no mesmo horário</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-outline" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+      </div>
+    </div>
+
+    <!-- KPIs RÁPIDOS -->
+    <div class="kpi-row no-print">
+      <div class="kpi-card">
+        <div class="label">Agentes Cadastrados</div>
+        <div class="value" id="kpiPessoas">0</div>
+        <div class="sub">Com código automático</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Missas na Escala</div>
+        <div class="value" id="kpiMissas">0</div>
+        <div class="sub">Editáveis na aba Missas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Vagas Preenchidas</div>
+        <div class="value" id="kpiVagas">0%</div>
+        <div class="sub" id="kpiVagasDetalhe">0 de 0 posições</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Trocas / Substituições</div>
+        <div class="value" id="kpiSubs">0</div>
+        <div class="sub">Histórico completo</div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ABA 1: QUADRO DA ESCALA (FORMATO DA IMAGEM)
+         ========================================================= -->
+    <section id="tab-escala" class="tab-section active">
+      <div class="card no-print" style="padding: 14px 18px;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Título da Escala (Cabeçalho)</label>
+            <input type="text" id="escalaTituloInput" class="form-control" value="ACOLHIDA ESCALA DEZEMBRO/2026" oninput="updateEscalaMeta()" />
+          </div>
+          <div class="form-group">
+            <label>Filtrar por Dia da Semana</label>
+            <select id="filtroDiaSemana" class="form-control" onchange="renderEscala()">
+              <option value="TODOS">Todos os Dias</option>
+              <option value="sábado">Sábado</option>
+              <option value="domingo">Domingo</option>
+              <option value="quinta">Quinta-feira</option>
+              <option value="sexta">Sexta-feira</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Filtrar por Agente</label>
+            <select id="filtroAgenteEscala" class="form-control" onchange="renderEscala()">
+              <option value="">Todos os Agentes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="escala-board">
+        <div class="escala-banner" id="escalaBannerTitle">ACOLHIDA ESCALA DEZEMBRO/2026</div>
+        <div class="table-wrap" style="border:none; border-radius:0;">
+          <table class="escala-table">
+            <thead>
+              <tr>
+                <th style="width:9%;">DIA</th>
+                <th style="width:8%;">DATA</th>
+                <th style="width:8%;">HORÁRIO</th>
+                <th style="width:12.5%;">AGENTE 1</th>
+                <th style="width:12.5%;">AGENTE 2</th>
+                <th style="width:12.5%;">AGENTE 3</th>
+                <th style="width:12.5%;">AGENTE 4</th>
+                <th style="width:12.5%;">AGENTE 5</th>
+                <th style="width:12.5%;">AGENTE 6</th>
+              </tr>
+            </thead>
+            <tbody id="escalaTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="escala-notes">
+          <h4>Observações Litúrgicas e Datas Especiais</h4>
+          <textarea id="escalaObsInput" class="form-control no-print" rows="4" style="width:100%; margin-bottom:8px;" oninput="updateEscalaMeta()"></textarea>
+          <div id="escalaObsPrint" style="white-space: pre-line;"></div>
+        </div>
+
+        <div class="escala-footer-parish">
+          <strong>✝ Paróquia São Cristóvão — Bauru / SP</strong>
+          <span>Pastoral da Acolhida • Versão 1.2</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABA 2: CADASTRO DE PESSOAS (CÓDIGO AUTOMÁTICO)
+         ========================================================= -->
+    <section id="tab-pessoas" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" id="formPessoaTitulo">➕ Cadastrar Novo Agente da Acolhida</div>
+        </div>
+        <form id="formPessoa" onsubmit="savePessoa(event)">
+          <input type="hidden" id="pessoaEditId" value="" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Código Automático</label>
+              <input type="text" id="pessoaCodigo" class="form-control" readonly />
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label>Nome Completo *</label>
+              <input type="text" id="pessoaNome" class="form-control" placeholder="Ex.: Maria Fernanda Oliveira" required />
+            </div>
+            <div class="form-group">
+              <label>Apelido (Exibido na Escala) *</label>
+              <input type="text" id="pessoaApelido" class="form-control" placeholder="Ex.: MaFe" required />
+            </div>
+            <div class="form-group">
+              <label>Telefone / WhatsApp</label>
+              <input type="text" id="pessoaTelefone" class="form-control" placeholder="(14) 99999-9999" oninput="maskPhone(this)" />
+            </div>
+          </div>
+          <div style="margin-top: 14px; display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary" id="btnSalvarPessoa">💾 Salvar Cadastro</button>
+            <button type="button" class="btn btn-outline" id="btnCancelarEdicaoPessoa" style="display:none;" onclick="resetFormPessoa()">Cancelar Edição</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 Agentes Cadastrados</div>
+          <input type="text" id="buscaPessoa" class="form-control" style="max-width: 280px;" placeholder="Buscar por código, nome ou apelido..." oninput="renderPessoas()" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nome Completo</th>
+                <th>Apelido (Escala)</th>
+                <th>Telefone</th>
+                <th>Escalas no Mês</th>
+                <th style="text-align:right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaPessoasBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABA 3: CADASTRO DE MISSAS (PADRÃO + EDITAR/ADICIONAR/RETIRAR)
+         ========================================================= -->
+    <section id="tab-missas" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" id="formMissaTitulo">⛪ Adicionar / Editar Missa na Escala</div>
+        </div>
+        <form id="formMissa" onsubmit="saveMissa(event)">
+          <input type="hidden" id="missaEditId" value="" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Dia da Semana *</label>
+              <select id="missaDiaSemana" class="form-control" required>
+                <option value="sábado">sábado</option>
+                <option value="domingo">domingo</option>
+                <option value="segunda">segunda</option>
+                <option value="terça">terça</option>
+                <option value="quarta">quarta</option>
+                <option value="quinta">quinta</option>
+                <option value="sexta">sexta</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Data (dd/mmm) *</label>
+              <input type="text" id="missaData" class="form-control" placeholder="Ex.: 05/dez" required />
+            </div>
+            <div class="form-group">
+              <label>Horário *</label>
+              <input type="text" id="missaHorario" class="form-control" placeholder="Ex.: 17h, 10h, 12h15, 19h" required />
+            </div>
+            <div class="form-group">
+              <label>Cor / Categoria de Horário</label>
+              <select id="missaCor" class="form-control">
+                <option value="17h">Azul (17h / Sábado)</option>
+                <option value="10h">Verde (10h / Domingo Manhã)</option>
+                <option value="12h15">Amarelo (12h15 / Meio-dia)</option>
+                <option value="19h">Rosa (19h / Noite)</option>
+                <option value="especial">Roxo (Missa Especial / Solenidade)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Observação / Celebração</label>
+              <input type="text" id="missaObs" class="form-control" placeholder="Ex.: Natal - Missa da Noite" />
+            </div>
+          </div>
+          <div style="margin-top: 14px; display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary" id="btnSalvarMissa">💾 Salvar Missa</button>
+            <button type="button" class="btn btn-outline" id="btnCancelarEdicaoMissa" style="display:none;" onclick="resetFormMissa()">Cancelar Edição</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🗓️ Missas Cadastradas (Padrão da Imagem + Personalizadas)</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ordem</th>
+                <th>Dia</th>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Celebração / Obs.</th>
+                <th>Agentes Escalados</th>
+                <th style="text-align:right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaMissasBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABA 4: SUBSTITUIÇÕES E TROCA DE MISSAS (1X1 ENTRE DIAS/HORÁRIOS)
+         ========================================================= -->
+    <section id="tab-substituicoes" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔄 Registrar Troca de Missa ou Substituição</div>
+        </div>
+
+        <!-- Seletor do Tipo de Operação -->
+        <div class="mode-switch-group">
+          <button type="button" class="mode-card active" id="btnModeTrocaMissa" onclick="setSwapMode('TROCA_MISSA')">
+            <strong>🔁 Trocar de Missa / Horário (Um vai no lugar do outro)</strong>
+            <span>Ex.: Agente A (Sáb 05/dez 17h) troca de dia/horário com Agente B (Dom 13/dez 10h)</span>
+          </button>
+          <button type="button" class="mode-card" id="btnModeSubstituicao" onclick="setSwapMode('SUBSTITUICAO_SIMPLES')">
+            <strong>👤 Substituição Simples (Apenas 1 missa)</strong>
+            <span>Um agente cobre a vaga de outro sem trocar de horário em troca</span>
+          </button>
+        </div>
+
+        <!-- MODO 1: TROCA DE MISSA / HORÁRIO ENTRE DOIS AGENTES -->
+        <form id="formTrocaMissa" onsubmit="executarTrocaDeMissa(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>1ª Missa (Data / Horário) *</label>
+              <select id="swapMissa1Select" class="form-control" onchange="carregarVagasSwap(1)" required></select>
+            </div>
+            <div class="form-group">
+              <label>Agente na 1ª Missa *</label>
+              <select id="swapSlot1Select" class="form-control" onchange="atualizarPreviewTroca()" required></select>
+            </div>
+            <div class="form-group">
+              <label>2ª Missa (Data / Horário) *</label>
+              <select id="swapMissa2Select" class="form-control" onchange="carregarVagasSwap(2)" required></select>
+            </div>
+            <div class="form-group">
+              <label>Agente na 2ª Missa *</label>
+              <select id="swapSlot2Select" class="form-control" onchange="atualizarPreviewTroca()" required></select>
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label>Motivo da Troca / Observação</label>
+              <input type="text" id="swapMotivo" class="form-control" placeholder="Ex.: Compromisso familiar — combinaram troca de horário" />
+            </div>
+          </div>
+
+          <div id="swapPreviewBox" class="swap-preview-box"></div>
+          <div id="swapConflictBox" class="alert-banner-conflict" style="margin-top:12px;"></div>
+
+          <div style="margin-top: 14px;">
+            <button type="submit" class="btn btn-primary" id="btnConfirmarTrocaMissa">🔁 Confirmar Troca de Missas</button>
+          </div>
+        </form>
+
+        <!-- MODO 2: SUBSTITUIÇÃO SIMPLES -->
+        <form id="formSubstituicao" style="display:none;" onsubmit="registrarSubstituicao(event)">
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: span 2;">
+              <label>1. Selecione a Missa *</label>
+              <select id="subMissaSelect" class="form-control" onchange="carregarVagasMissaSub()" required></select>
+            </div>
+            <div class="form-group">
+              <label>2. Posição / Agente Original *</label>
+              <select id="subSlotSelect" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label>3. Quem vai Substituir? (Apenas agentes livres neste horário) *</label>
+              <select id="subNovoAgenteSelect" class="form-control" required></select>
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label>Motivo da Substituição / Observação</label>
+              <input type="text" id="subMotivo" class="form-control" placeholder="Ex.: Viagem — cobertura avulsa" />
+            </div>
+          </div>
+          <div style="margin-top: 14px;">
+            <button type="submit" class="btn btn-warning">🔄 Confirmar Substituição Simples</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📜 Histórico de Trocas de Missa e Substituições</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Detalhes da Movimentação</th>
+                <th>Motivo</th>
+                <th style="text-align:right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaSubsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE EDIÇÃO RÁPIDA DE CÉLULA DA ESCALA -->
+  <div class="modal-backdrop" id="slotModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalSlotTitle" style="font-size:16px;">Editar Posição na Escala</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeSlotModal()">✕</button>
+      </div>
+      <input type="hidden" id="modalMissaId" />
+      <input type="hidden" id="modalSlotIndex" />
+
+      <div id="modalConflictAlert" class="alert-banner-conflict"></div>
+
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label>Função / Rótulo da Posição (Opcional — ex.: Cesta, 1ªL, 2ªL, Pre, Of1, Of2, Proj)</label>
+        <input type="text" id="modalRoleInput" class="form-control" placeholder="Deixe em branco para agente comum" />
+      </div>
+
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label>Agente Escalado (Agentes já escalados nesta missa/horário ficam bloqueados)</label>
+        <select id="modalPersonSelect" class="form-control" onchange="syncCustomNameFromSelect()">
+          <option value="">-- Vaga Livre --</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label>Texto Exibido na Célula (Apelido ou Dupla, ex.: Carol/Samuel)</label>
+        <input type="text" id="modalCustomText" class="form-control" placeholder="Ex.: Cacá" oninput="validateModalLiveConflict()" />
+      </div>
+
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--warning);">
+          <input type="checkbox" id="modalIsSubCheck" />
+          Marcar como Substituição (registra histórico automaticamente)
+        </label>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-outline" onclick="closeSlotModal()">Cancelar</button>
+        <button type="button" class="btn btn-primary" onclick="saveSlotModal()">Salvar Alteração</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   1. DADOS PADRÃO EXTRAÍDOS DA IMAGEM (DEZEMBRO/2026)
+   ========================================================= */
+const STORAGE_KEY = "acolhida_paroquia_sao_cristovao_v1_2";
+
+const DEFAULT_OBS = `DEZEMBRO:
+Dia 6: 2º Domingo do Advento
+Dia 8: Solenidade da Imaculada Conceição de Nossa Senhora
+Dia 13: 3º Domingo do Advento
+Dia 20: Aniversário de Ordenação do Padre Adinam
+Dia 20: 4º Domingo do Advento
+Dia 24: Natal de Nosso Senhor Jesus Cristo Missa da Noite
+Dia 25: Natal de Nosso Senhor Jesus Cristo Missa do Dia
+Dia 27: Sagrada Família: Jesus, Maria e José`;
+
+const DEFAULT_MISSAS = [
+  {
+    id: 1, diaSemana: "sábado", data: "05/dez", horario: "17h", cor: "17h", obs: "",
+    slots: [
+      { role: "Cesta", nome: "Cacá / Milena", original: "", isSub: false, isSwap: false },
+      { role: "1ªL", nome: "Gabriel / Ana Livia", original: "", isSub: false, isSwap: false },
+      { role: "2ªL", nome: "Juliana P / Romulo", original: "", isSub: false, isSwap: false },
+      { role: "Pre", nome: "Sarah / Jessica", original: "", isSub: false, isSwap: false },
+      { role: "Of1", nome: "Jaryssa / Aline", original: "", isSub: false, isSwap: false },
+      { role: "Of2 / Proj", nome: "Bruno T / Lê / Tiago", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 2, diaSemana: "domingo", data: "06/dez", horario: "10h", cor: "10h", obs: "2º Domingo do Advento",
+    slots: [
+      { role: "", nome: "Tiago R", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Sushila", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Lais", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Alex", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Luci", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Aristeu", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 3, diaSemana: "domingo", data: "06/dez", horario: "12h15", cor: "12h15", obs: "2º Domingo do Advento",
+    slots: [
+      { role: "", nome: "Ana Livia", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Carol/Samuel", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Dante", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Ingrid", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Fabricio", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Luciana", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 4, diaSemana: "domingo", data: "06/dez", horario: "19h", cor: "19h", obs: "2º Domingo do Advento",
+    slots: [
+      { role: "", nome: "Anna Candida", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Maria Beatriz", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Fernanda G", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "MaFe", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Tatiana", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Marília", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 5, diaSemana: "sábado", data: "12/dez", horario: "17h", cor: "17h", obs: "",
+    slots: [
+      { role: "", nome: "Ivan", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Erika", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Sabrina", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Bianca", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Luci", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Aristeu", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 6, diaSemana: "domingo", data: "13/dez", horario: "10h", cor: "10h", obs: "3º Domingo do Advento",
+    slots: [
+      { role: "", nome: "Luis Otavio", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Rubia", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Fatima", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Antonio", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Pamela", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Aline G", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 7, diaSemana: "domingo", data: "13/dez", horario: "12h15", cor: "12h15", obs: "3º Domingo do Advento",
+    slots: [
+      { role: "", nome: "Vinicius", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Fernanda M", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Raffaello", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Danick", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Marina", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Carol", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 8, diaSemana: "domingo", data: "13/dez", horario: "19h", cor: "19h", obs: "3º Domingo do Advento",
+    slots: [
+      { role: "", nome: "Rodrigo", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Marcelle", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Rosi", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "MaFe", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Ana Paula", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Jessica", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 9, diaSemana: "sábado", data: "19/dez", horario: "17h", cor: "17h", obs: "",
+    slots: [
+      { role: "", nome: "Everton", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Natalia", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Nadia", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Elisa I", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Rafael", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Camila", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 10, diaSemana: "domingo", data: "20/dez", horario: "10h", cor: "10h", obs: "4º Domingo do Advento / Aniv. Ord. Pe. Adinam",
+    slots: [
+      { role: "", nome: "Bruno R", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Fernanda R", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Patricia", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Selma", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Tiago T", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Leticia", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 11, diaSemana: "domingo", data: "20/dez", horario: "12h15", cor: "12h15", obs: "4º Domingo do Advento",
+    slots: [
+      { role: "", nome: "Eduardo", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Ana Cristina", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Carla", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Danick", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Elisangela", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Rodrigo", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 12, diaSemana: "domingo", data: "20/dez", horario: "19h", cor: "19h", obs: "4º Domingo do Advento",
+    slots: [
+      { role: "", nome: "Carlos", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Vanessa", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Marcelo V", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Rosana", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Mateus", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Melina", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 13, diaSemana: "quinta", data: "24/dez", horario: "19h30", cor: "especial", obs: "Natal - Missa da Noite",
+    slots: [
+      { role: "", nome: "Igor", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Thacia", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Bruno", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Manuela", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Cacá", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Patricia", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 14, diaSemana: "sexta", data: "25/dez", horario: "19h30", cor: "especial", obs: "Natal - Missa do Dia",
+    slots: [
+      { role: "", nome: "Igor", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Thacia", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Edilene", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Cacá", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Marina", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Carol", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 15, diaSemana: "sábado", data: "26/dez", horario: "17h", cor: "17h", obs: "",
+    slots: [
+      { role: "", nome: "Sene", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Fran", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Douglas", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Glauco", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Mariana", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Giovana", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 16, diaSemana: "domingo", data: "27/dez", horario: "10h", cor: "10h", obs: "Sagrada Família",
+    slots: [
+      { role: "", nome: "Bruno R", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Fernanda R", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Ana Livia", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Tatiana", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Cacá", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Edilene", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 17, diaSemana: "domingo", data: "27/dez", horario: "12h15", cor: "12h15", obs: "Sagrada Família",
+    slots: [
+      { role: "", nome: "Tiago V", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Gisele", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Juliana B", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Luciana", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Diego", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Marcele", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 18, diaSemana: "domingo", data: "27/dez", horario: "19h", cor: "19h", obs: "Sagrada Família",
+    slots: [
+      { role: "", nome: "Marcelo B", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Alessandra B", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Fernanda G", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Gabriel", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Fabricio", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Ingrid", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 19, diaSemana: "quinta", data: "31/dez", horario: "19h30", cor: "especial", obs: "Véspera de Ano Novo",
+    slots: [
+      { role: "", nome: "Rodrigo", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Marcelle", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Glauco", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Mariana", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Diego", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Marcele", original: "", isSub: false, isSwap: false }
+    ]
+  },
+  {
+    id: 20, diaSemana: "sexta", data: "01/jan", horario: "19h30", cor: "especial", obs: "Solenidade de Santa Maria Mãe de Deus",
+    slots: [
+      { role: "", nome: "Marcelo B", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Alessandra B", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Fabricio", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Ingrid", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "Edilene", original: "", isSub: false, isSwap: false },
+      { role: "", nome: "", original: "", isSub: false, isSwap: false }
+    ]
+  }
+];
+
+/* =========================================================
+   2. VALIDAÇÃO DE CONFLITO (MESMA MISSA / DATA E HORÁRIO)
+   ========================================================= */
+function normalizeText(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+}
+
+function splitAgentNames(cellText) {
+  if (!cellText) return [];
+  return String(cellText)
+    .split(/[\/,&+]/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+function findAgentConflicts(missaId, ignoreSlotIdx, candidateText) {
+  const candidates = splitAgentNames(candidateText);
+  if (candidates.length === 0) return [];
+
+  const targetMissa = appState.missas.find(m => m.id === missaId);
+  if (!targetMissa) return [];
+
+  const targetData = normalizeText(targetMissa.data);
+  const targetHora = normalizeText(targetMissa.horario);
+  const conflicts = [];
+
+  appState.missas.forEach(m => {
+    const sameMissa = m.id === missaId;
+    const sameDateAndTime =
+      normalizeText(m.data) === targetData &&
+      normalizeText(m.horario) === targetHora;
+
+    if (!sameMissa && !sameDateAndTime) return;
+
+    m.slots.forEach((slot, idx) => {
+      if (sameMissa && idx === ignoreSlotIdx) return;
+      const existingAgents = splitAgentNames(slot.nome);
+
+      candidates.forEach(cand => {
+        const normCand = normalizeText(cand);
+        const matched = existingAgents.find(ex => normalizeText(ex) === normCand);
+        if (matched) {
+          conflicts.push({
+            agente: cand,
+            posicao: `Agente ${idx + 1}`,
+            missaInfo: `${m.diaSemana} ${m.data} às ${m.horario}`
+          });
+        }
+      });
+    });
+  });
+
+  return conflicts;
+}
+
+function extractInitialPeople(missas) {
+  const namesSet = new Set();
+  missas.forEach(m => {
+    m.slots.forEach(s => {
+      splitAgentNames(s.nome).forEach(clean => {
+        if (clean) namesSet.add(clean);
+      });
+    });
+  });
+  const sorted = Array.from(namesSet).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  return sorted.map((apelido, idx) => ({
+    id: idx + 1,
+    codigo: "AC-" + String(idx + 1).padStart(3, "0"),
+    nomeCompleto: apelido,
+    apelido: apelido,
+    telefone: ""
+  }));
+}
+
+let appState = {
+  titulo: "ACOLHIDA ESCALA DEZEMBRO/2026",
+  obs: DEFAULT_OBS,
+  pessoas: [],
+  missas: [],
+  substituicoes: []
+};
+
+/* =========================================================
+   3. PERSISTÊNCIA LOCAL E INICIALIZAÇÃO
+   ========================================================= */
+function loadState() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      appState = JSON.parse(saved);
+      return;
+    } catch (e) {
+      console.error("Erro ao carregar localStorage", e);
+    }
+  }
+  const clonedMissas = JSON.parse(JSON.stringify(DEFAULT_MISSAS));
+  appState = {
+    titulo: "ACOLHIDA ESCALA DEZEMBRO/2026",
+    obs: DEFAULT_OBS,
+    pessoas: extractInitialPeople(clonedMissas),
+    missas: clonedMissas,
+    substituicoes: []
+  };
+  saveState();
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  updateKPIs();
+}
+
+function resetToDefault() {
+  if (!confirm("Deseja restaurar a escala padrão de Dezembro/2026 e os cadastros iniciais?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  loadState();
+  initUI();
+  showToast("Dados restaurados para o padrão da imagem!");
+}
+
+function showToast(msg, isError = false) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.toggle("error", isError);
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 3600);
+}
+
+/* =========================================================
+   4. NAVEGAÇÃO ENTRE ABAS E KPIs
+   ========================================================= */
+function switchTab(tabId, btnEl) {
+  document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
+  document.getElementById("tab-" + tabId).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+
+  const titles = {
+    escala: ["Quadro da Escala da Acolhida", "Paróquia São Cristóvão • Bauru - SP • Troca de missas entre agentes e bloqueio de duplicidade no mesmo horário"],
+    pessoas: ["Cadastro de Agentes da Acolhida", "Geração automática de código (AC-001...) com nome completo, apelido e telefone"],
+    missas: ["Cadastro de Missas", "Edite, adicione ou retire missas da escala mensal"],
+    substituicoes: ["Substituições e Troca de Missas", "Permita que dois agentes troquem seus dias e horários de missa (um vai no lugar do outro)"]
+  };
+  document.getElementById("pageTitle").textContent = titles[tabId][0];
+  document.getElementById("pageSubtitle").textContent = titles[tabId][1];
+
+  if (tabId === "pessoas") resetFormPessoa();
+  if (tabId === "substituicoes") populateSubstituicaoForm();
+}
+
+function updateKPIs() {
+  document.getElementById("kpiPessoas").textContent = appState.pessoas.length;
+  document.getElementById("kpiMissas").textContent = appState.missas.length;
+
+  let totalVagas = 0;
+  let preenchidas = 0;
+  appState.missas.forEach(m => {
+    m.slots.forEach(s => {
+      totalVagas++;
+      if (s.nome && s.nome.trim() !== "") preenchidas++;
+    });
+  });
+
+  const pct = totalVagas > 0 ? Math.round((preenchidas / totalVagas) * 100) : 0;
+  document.getElementById("kpiVagas").textContent = pct + "%";
+  document.getElementById("kpiVagasDetalhe").textContent = `${preenchidas} de ${totalVagas} posições`;
+  document.getElementById("kpiSubs").textContent = appState.substituicoes.length;
+}
+
+/* =========================================================
+   5. RENDERIZAÇÃO DO QUADRO DA ESCALA
+   ========================================================= */
+function updateEscalaMeta() {
+  appState.titulo = document.getElementById("escalaTituloInput").value;
+  appState.obs = document.getElementById("escalaObsInput").value;
+  document.getElementById("escalaBannerTitle").textContent = appState.titulo || "ESCALA DA ACOLHIDA";
+  document.getElementById("escalaObsPrint").textContent = appState.obs;
+  saveState();
+}
+
+function renderEscala() {
+  const filtroDia = document.getElementById("filtroDiaSemana").value;
+  const filtroAgente = document.getElementById("filtroAgenteEscala").value.toLowerCase();
+  const tbody = document.getElementById("escalaTableBody");
+  tbody.innerHTML = "";
+
+  appState.missas.forEach(missa => {
+    if (filtroDia !== "TODOS" && missa.diaSemana !== filtroDia) return;
+    if (filtroAgente) {
+      const temAgente = missa.slots.some(s => (s.nome || "").toLowerCase().includes(filtroAgente));
+      if (!temAgente) return;
+    }
+
+    const tr = document.createElement("tr");
+    tr.className = "row-" + (missa.cor || "17h");
+
+    let cellsHtml = `
+      <td class="col-meta" style="text-transform:lowercase;">${escapeHtml(missa.diaSemana)}</td>
+      <td class="col-meta">${escapeHtml(missa.data)}</td>
+      <td class="col-meta">${escapeHtml(missa.horario)}</td>
+    `;
+
+    missa.slots.forEach((slot, idx) => {
+      const roleHtml = slot.role ? `<span class="slot-role">${escapeHtml(slot.role)}</span>` : "";
+      const personHtml = slot.nome
+        ? `<span class="slot-person">${escapeHtml(slot.nome)}</span>`
+        : `<span class="slot-empty">+ escalar</span>`;
+
+      let badgeHtml = "";
+      if (slot.isSwap) {
+        badgeHtml = `<span class="badge-swap" title="Trocou de missa com ${escapeHtml(slot.original)}">🔁 Troca</span>`;
+      } else if (slot.isSub) {
+        badgeHtml = `<span class="badge-sub" title="Substituindo ${escapeHtml(slot.original)}">🔄 Sub.</span>`;
+      }
+
+      cellsHtml += `
+        <td>
+          <div class="slot-cell" onclick="openSlotModal(${missa.id}, ${idx})">
+            ${roleHtml}
+            ${personHtml}
+            ${badgeHtml}
+          </div>
+        </td>
+      `;
+    });
+
+    tr.innerHTML = cellsHtml;
+    tbody.appendChild(tr);
+  });
+}
+
+/* =========================================================
+   6. MODAL DE EDIÇÃO RÁPIDA DE CÉLULA (COM BLOQUEIO DE DUPLICIDADE)
+   ========================================================= */
+function openSlotModal(missaId, slotIdx) {
+  const missa = appState.missas.find(m => m.id === missaId);
+  if (!missa) return;
+  const slot = missa.slots[slotIdx];
+
+  document.getElementById("modalMissaId").value = missaId;
+  document.getElementById("modalSlotIndex").value = slotIdx;
+  document.getElementById("modalSlotTitle").textContent =
+    `${missa.diaSemana} (${missa.data} - ${missa.horario}) • Agente ${slotIdx + 1}`;
+  document.getElementById("modalRoleInput").value = slot.role || "";
+  document.getElementById("modalCustomText").value = slot.nome || "";
+  document.getElementById("modalIsSubCheck").checked = !!slot.isSub;
+
+  const sel = document.getElementById("modalPersonSelect");
+  sel.innerHTML = `<option value="">-- Vaga Livre / Limpar --</option>`;
+  appState.pessoas.forEach(p => {
+    const conflicts = findAgentConflicts(missaId, slotIdx, p.apelido);
+    const isBusy = conflicts.length > 0;
+    const opt = document.createElement("option");
+    opt.value = p.apelido;
+    opt.disabled = isBusy;
+    opt.textContent = isBusy
+      ? `${p.codigo} - ${p.apelido} [JÁ ESCALADO NESTA MISSA/HORÁRIO]`
+      : `${p.codigo} - ${p.apelido} (${p.nomeCompleto})`;
+    if (p.apelido === slot.nome && !isBusy) opt.selected = true;
+    sel.appendChild(opt);
+  });
+
+  validateModalLiveConflict();
+  document.getElementById("slotModal").classList.add("open");
+}
+
+function syncCustomNameFromSelect() {
+  const val = document.getElementById("modalPersonSelect").value;
+  document.getElementById("modalCustomText").value = val;
+  validateModalLiveConflict();
+}
+
+function validateModalLiveConflict() {
+  const missaId = Number(document.getElementById("modalMissaId").value);
+  const slotIdx = Number(document.getElementById("modalSlotIndex").value);
+  const candidateText = document.getElementById("modalCustomText").value.trim();
+  const alertBox = document.getElementById("modalConflictAlert");
+
+  const conflicts = findAgentConflicts(missaId, slotIdx, candidateText);
+  if (conflicts.length > 0) {
+    const c = conflicts[0];
+    alertBox.style.display = "block";
+    alertBox.innerHTML = `⚠️ <strong>Conflito de Escala:</strong> O agente <strong>${escapeHtml(c.agente)}</strong> já está escalado na posição <strong>${escapeHtml(c.posicao)}</strong> da missa <strong>${escapeHtml(c.missaInfo)}</strong>. Escolha outro agente.`;
+    return false;
+  } else {
+    alertBox.style.display = "none";
+    alertBox.innerHTML = "";
+    return true;
+  }
+}
+
+function closeSlotModal() {
+  document.getElementById("slotModal").classList.remove("open");
+}
+
+function saveSlotModal() {
+  const missaId = Number(document.getElementById("modalMissaId").value);
+  const slotIdx = Number(document.getElementById("modalSlotIndex").value);
+  const role = document.getElementById("modalRoleInput").value.trim();
+  const novoNome = document.getElementById("modalCustomText").value.trim();
+  const isSub = document.getElementById("modalIsSubCheck").checked;
+
+  const conflicts = findAgentConflicts(missaId, slotIdx, novoNome);
+  if (conflicts.length > 0) {
+    const c = conflicts[0];
+    validateModalLiveConflict();
+    showToast(`Bloqueado: ${c.agente} já está escalado nesta missa/horário (${c.posicao})!`, true);
+    return;
+  }
+
+  const missa = appState.missas.find(m => m.id === missaId);
+  if (!missa) return;
+
+  const slot = missa.slots[slotIdx];
+  const antigoNome = slot.nome;
+
+  if (isSub && antigoNome && novoNome && antigoNome !== novoNome) {
+    appState.substituicoes.unshift({
+      id: Date.now(),
+      tipo: "SUBSTITUICAO",
+      dataRegistro: new Date().toLocaleDateString("pt-BR"),
+      missaId: missa.id,
+      missaLabel: `${missa.diaSemana} ${missa.data} (${missa.horario})`,
+      slotIdx: slotIdx,
+      saiu: antigoNome,
+      entrou: novoNome,
+      motivo: "Alteração direta no quadro da escala"
+    });
+    slot.original = antigoNome;
+    slot.isSwap = false;
+  }
+
+  slot.role = role;
+  slot.nome = novoNome;
+  slot.isSub = isSub;
+  if (!isSub) slot.isSwap = false;
+
+  saveState();
+  renderEscala();
+  renderSubstituicoes();
+  renderPessoas();
+  closeSlotModal();
+  showToast("Posição atualizada na escala!");
+}
+
+/* =========================================================
+   7. CADASTRO DE PESSOAS (CÓDIGO AUTOMÁTICO)
+   ========================================================= */
+function generateNextPessoaCode() {
+  if (appState.pessoas.length === 0) return "AC-001";
+  const maxNum = appState.pessoas.reduce((max, p) => {
+    const num = parseInt((p.codigo || "").replace(/\D/g, ""), 10) || 0;
+    return Math.max(max, num);
+  }, 0);
+  return "AC-" + String(maxNum + 1).padStart(3, "0");
+}
+
+function maskPhone(input) {
+  let v = input.value.replace(/\D/g, "").slice(0, 11);
+  if (v.length > 6) {
+    v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+  } else if (v.length > 2) {
+    v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+  } else if (v.length > 0) {
+    v = `(${v}`;
+  }
+  input.value = v;
+}
+
+function resetFormPessoa() {
+  document.getElementById("pessoaEditId").value = "";
+  document.getElementById("pessoaCodigo").value = generateNextPessoaCode();
+  document.getElementById("pessoaNome").value = "";
+  document.getElementById("pessoaApelido").value = "";
+  document.getElementById("pessoaTelefone").value = "";
+  document.getElementById("formPessoaTitulo").textContent = "➕ Cadastrar Novo Agente da Acolhida";
+  document.getElementById("btnSalvarPessoa").textContent = "💾 Salvar Cadastro";
+  document.getElementById("btnCancelarEdicaoPessoa").style.display = "none";
+}
+
+function savePessoa(e) {
+  e.preventDefault();
+  const editId = document.getElementById("pessoaEditId").value;
+  const codigo = document.getElementById("pessoaCodigo").value;
+  const nomeCompleto = document.getElementById("pessoaNome").value.trim();
+  const apelido = document.getElementById("pessoaApelido").value.trim();
+  const telefone = document.getElementById("pessoaTelefone").value.trim();
+
+  if (!nomeCompleto || !apelido) return;
+
+  if (editId) {
+    const p = appState.pessoas.find(x => x.id === Number(editId));
+    if (p) {
+      p.nomeCompleto = nomeCompleto;
+      p.apelido = apelido;
+      p.telefone = telefone;
+    }
+    showToast("Cadastro do agente atualizado!");
+  } else {
+    appState.pessoas.push({
+      id: Date.now(),
+      codigo,
+      nomeCompleto,
+      apelido,
+      telefone
+    });
+    showToast(`Agente ${apelido} cadastrado com código ${codigo}!`);
+  }
+
+  saveState();
+  resetFormPessoa();
+  renderPessoas();
+  refreshAgenteFilterDropdown();
+}
+
+function editPessoa(id) {
+  const p = appState.pessoas.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("pessoaEditId").value = p.id;
+  document.getElementById("pessoaCodigo").value = p.codigo;
+  document.getElementById("pessoaNome").value = p.nomeCompleto;
+  document.getElementById("pessoaApelido").value = p.apelido;
+  document.getElementById("pessoaTelefone").value = p.telefone || "";
+  document.getElementById("formPessoaTitulo").textContent = `✏️ Editando Agente (${p.codigo})`;
+  document.getElementById("btnSalvarPessoa").textContent = "💾 Atualizar Cadastro";
+  document.getElementById("btnCancelarEdicaoPessoa").style.display = "inline-flex";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function deletePessoa(id) {
+  const p = appState.pessoas.find(x => x.id === id);
+  if (!p) return;
+  if (!confirm(`Deseja excluir o agente "${p.apelido}" (${p.codigo})?`)) return;
+  appState.pessoas = appState.pessoas.filter(x => x.id !== id);
+  saveState();
+  renderPessoas();
+  refreshAgenteFilterDropdown();
+  resetFormPessoa();
+  showToast("Agente removido do cadastro.");
+}
+
+function countEscalasAgente(apelido) {
+  if (!apelido) return 0;
+  let count = 0;
+  const target = normalizeText(apelido);
+  appState.missas.forEach(m => {
+    m.slots.forEach(s => {
+      const agents = splitAgentNames(s.nome).map(normalizeText);
+      if (agents.includes(target)) count++;
+    });
+  });
+  return count;
+}
+
+function renderPessoas() {
+  const busca = (document.getElementById("buscaPessoa").value || "").toLowerCase();
+  const tbody = document.getElementById("tabelaPessoasBody");
+  tbody.innerHTML = "";
+
+  const filtradas = appState.pessoas.filter(p =>
+    p.codigo.toLowerCase().includes(busca) ||
+    p.nomeCompleto.toLowerCase().includes(busca) ||
+    p.apelido.toLowerCase().includes(busca)
+  );
+
+  if (filtradas.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhum agente encontrado.</td></tr>`;
+    return;
+  }
+
+  filtradas.forEach(p => {
+    const qtd = countEscalasAgente(p.apelido);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><span class="badge-code">${escapeHtml(p.codigo)}</span></td>
+      <td>${escapeHtml(p.nomeCompleto)}</td>
+      <td><strong>${escapeHtml(p.apelido)}</strong></td>
+      <td>${escapeHtml(p.telefone || "—")}</td>
+      <td>${qtd} missa(s)</td>
+      <td style="text-align:right; white-space:nowrap;">
+        <button class="btn btn-outline btn-sm" onclick="editPessoa(${p.id})">✏️ Editar</button>
+        <button class="btn btn-danger btn-sm" onclick="deletePessoa(${p.id})">🗑️ Excluir</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function refreshAgenteFilterDropdown() {
+  const sel = document.getElementById("filtroAgenteEscala");
+  const current = sel.value;
+  sel.innerHTML = `<option value="">Todos os Agentes</option>`;
+  appState.pessoas.forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = p.apelido;
+    opt.textContent = `${p.apelido} (${p.codigo})`;
+    if (p.apelido === current) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+/* =========================================================
+   8. CADASTRO DE MISSAS (EDITAR, ADICIONAR E RETIRAR)
+   ========================================================= */
+function resetFormMissa() {
+  document.getElementById("missaEditId").value = "";
+  document.getElementById("missaDiaSemana").value = "domingo";
+  document.getElementById("missaData").value = "";
+  document.getElementById("missaHorario").value = "";
+  document.getElementById("missaCor").value = "10h";
+  document.getElementById("missaObs").value = "";
+  document.getElementById("formMissaTitulo").textContent = "⛪ Adicionar / Editar Missa na Escala";
+  document.getElementById("btnSalvarMissa").textContent = "💾 Salvar Missa";
+  document.getElementById("btnCancelarEdicaoMissa").style.display = "none";
+}
+
+function saveMissa(e) {
+  e.preventDefault();
+  const editId = document.getElementById("missaEditId").value;
+  const diaSemana = document.getElementById("missaDiaSemana").value;
+  const data = document.getElementById("missaData").value.trim();
+  const horario = document.getElementById("missaHorario").value.trim();
+  const cor = document.getElementById("missaCor").value;
+  const obs = document.getElementById("missaObs").value.trim();
+
+  if (!data || !horario) return;
+
+  if (editId) {
+    const m = appState.missas.find(x => x.id === Number(editId));
+    if (m) {
+      m.diaSemana = diaSemana;
+      m.data = data;
+      m.horario = horario;
+      m.cor = cor;
+      m.obs = obs;
+    }
+    showToast("Missa atualizada com sucesso!");
+  } else {
+    appState.missas.push({
+      id: Date.now(),
+      diaSemana,
+      data,
+      horario,
+      cor,
+      obs,
+      slots: [
+        { role: "", nome: "", original: "", isSub: false, isSwap: false },
+        { role: "", nome: "", original: "", isSub: false, isSwap: false },
+        { role: "", nome: "", original: "", isSub: false, isSwap: false },
+        { role: "", nome: "", original: "", isSub: false, isSwap: false },
+        { role: "", nome: "", original: "", isSub: false, isSwap: false },
+        { role: "", nome: "", original: "", isSub: false, isSwap: false }
+      ]
+    });
+    showToast("Nova missa adicionada à escala!");
+  }
+
+  saveState();
+  resetFormMissa();
+  renderMissas();
+  renderEscala();
+}
+
+function editMissa(id) {
+  const m = appState.missas.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById("missaEditId").value = m.id;
+  document.getElementById("missaDiaSemana").value = m.diaSemana;
+  document.getElementById("missaData").value = m.data;
+  document.getElementById("missaHorario").value = m.horario;
+  document.getElementById("missaCor").value = m.cor || "17h";
+  document.getElementById("missaObs").value = m.obs || "";
+  document.getElementById("formMissaTitulo").textContent = `✏️ Editando Missa: ${m.diaSemana} ${m.data} (${m.horario})`;
+  document.getElementById("btnSalvarMissa").textContent = "💾 Atualizar Missa";
+  document.getElementById("btnCancelarEdicaoMissa").style.display = "inline-flex";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function deleteMissa(id) {
+  const m = appState.missas.find(x => x.id === id);
+  if (!m) return;
+  if (!confirm(`Deseja retirar a missa de ${m.diaSemana} ${m.data} (${m.horario}) da escala?`)) return;
+  appState.missas = appState.missas.filter(x => x.id !== id);
+  saveState();
+  renderMissas();
+  renderEscala();
+  showToast("Missa retirada da escala.");
+}
+
+function renderMissas() {
+  const tbody = document.getElementById("tabelaMissasBody");
+  tbody.innerHTML = "";
+
+  appState.missas.forEach((m, index) => {
+    const escalados = m.slots.map(s => s.nome).filter(Boolean).join(", ") || "Nenhum agente escalado";
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><strong>#${index + 1}</strong></td>
+      <td style="text-transform:capitalize;">${escapeHtml(m.diaSemana)}</td>
+      <td><strong>${escapeHtml(m.data)}</strong></td>
+      <td>${escapeHtml(m.horario)}</td>
+      <td style="color:var(--text-muted);">${escapeHtml(m.obs || "—")}</td>
+      <td style="font-size:12px;">${escapeHtml(escalados)}</td>
+      <td style="text-align:right; white-space:nowrap;">
+        <button class="btn btn-outline btn-sm" onclick="editMissa(${m.id})">✏️ Editar</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteMissa(${m.id})">🗑️ Retirar</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+/* =========================================================
+   9. TROCA DE MISSAS (1X1) E SUBSTITUIÇÕES
+   ========================================================= */
+function setSwapMode(mode) {
+  const isTrocaMissa = mode === "TROCA_MISSA";
+  document.getElementById("btnModeTrocaMissa").classList.toggle("active", isTrocaMissa);
+  document.getElementById("btnModeSubstituicao").classList.toggle("active", !isTrocaMissa);
+  document.getElementById("formTrocaMissa").style.display = isTrocaMissa ? "block" : "none";
+  document.getElementById("formSubstituicao").style.display = isTrocaMissa ? "none" : "block";
+}
+
+function populateSubstituicaoForm() {
+  // Popula seletores do Modo 1 (Troca de Missa 1x1)
+  const swapM1 = document.getElementById("swapMissa1Select");
+  const swapM2 = document.getElementById("swapMissa2Select");
+  swapM1.innerHTML = "";
+  swapM2.innerHTML = "";
+
+  appState.missas.forEach((m, idx) => {
+    const text = `${m.diaSemana.toUpperCase()} - ${m.data} às ${m.horario}${m.obs ? " (" + m.obs + ")" : ""}`;
+    const opt1 = document.createElement("option");
+    opt1.value = m.id;
+    opt1.textContent = text;
+    swapM1.appendChild(opt1);
+
+    const opt2 = document.createElement("option");
+    opt2.value = m.id;
+    opt2.textContent = text;
+    if (idx === 1) opt2.selected = true;
+    swapM2.appendChild(opt2);
+  });
+
+  carregarVagasSwap(1);
+  carregarVagasSwap(2);
+
+  // Popula seletores do Modo 2 (Substituição Simples)
+  const missaSel = document.getElementById("subMissaSelect");
+  missaSel.innerHTML = "";
+  appState.missas.forEach(m => {
+    const opt = document.createElement("option");
+    opt.value = m.id;
+    opt.textContent = `${m.diaSemana.toUpperCase()} - ${m.data} às ${m.horario}${m.obs ? " (" + m.obs + ")" : ""}`;
+    missaSel.appendChild(opt);
+  });
+
+  carregarVagasMissaSub();
+}
+
+function carregarVagasSwap(num) {
+  const missaId = Number(document.getElementById(`swapMissa${num}Select`).value);
+  const missa = appState.missas.find(m => m.id === missaId);
+  const slotSel = document.getElementById(`swapSlot${num}Select`);
+  slotSel.innerHTML = "";
+  if (!missa) return;
+
+  missa.slots.forEach((s, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    const roleTag = s.role ? ` [${s.role}]` : "";
+    const label = s.nome ? s.nome : "(Vaga Livre)";
+    opt.textContent = `Agente ${idx + 1}${roleTag}: ${label}`;
+    slotSel.appendChild(opt);
+  });
+
+  atualizarPreviewTroca();
+}
+
+function atualizarPreviewTroca() {
+  const m1Id = Number(document.getElementById("swapMissa1Select").value);
+  const s1Idx = Number(document.getElementById("swapSlot1Select").value);
+  const m2Id = Number(document.getElementById("swapMissa2Select").value);
+  const s2Idx = Number(document.getElementById("swapSlot2Select").value);
+
+  const previewBox = document.getElementById("swapPreviewBox");
+  const conflictBox = document.getElementById("swapConflictBox");
+  const btnConfirmar = document.getElementById("btnConfirmarTrocaMissa");
+
+  const m1 = appState.missas.find(m => m.id === m1Id);
+  const m2 = appState.missas.find(m => m.id === m2Id);
+  if (!m1 || !m2) return;
+
+  const slot1 = m1.slots[s1Idx];
+  const slot2 = m2.slots[s2Idx];
+  const nome1 = slot1.nome || "(Vaga Livre)";
+  const nome2 = slot2.nome || "(Vaga Livre)";
+
+  previewBox.innerHTML = `
+    <strong>Resumo da Troca de Horários:</strong><br/>
+    • <strong>${escapeHtml(nome1)}</strong> sai de <em>${escapeHtml(m1.diaSemana)} ${escapeHtml(m1.data)} (${escapeHtml(m1.horario)})</em> e assume <em>${escapeHtml(m2.diaSemana)} ${escapeHtml(m2.data)} (${escapeHtml(m2.horario)})</em>.<br/>
+    • <strong>${escapeHtml(nome2)}</strong> sai de <em>${escapeHtml(m2.diaSemana)} ${escapeHtml(m2.data)} (${escapeHtml(m2.horario)})</em> e assume <em>${escapeHtml(m1.diaSemana)} ${escapeHtml(m1.data)} (${escapeHtml(m1.horario)})</em>.
+  `;
+
+  // Verifica se é a mesma posição exata
+  if (m1Id === m2Id && s1Idx === s2Idx) {
+    conflictBox.style.display = "block";
+    conflictBox.innerHTML = "⚠️ Selecione duas missas ou posições diferentes para realizar a troca.";
+    btnConfirmar.disabled = true;
+    return;
+  }
+
+  // Verifica se nome2 pode entrar na missa 1 (sem duplicar no mesmo dia/horário)
+  const conflitosNaM1 = findAgentConflicts(m1Id, s1Idx, slot2.nome);
+  // Verifica se nome1 pode entrar na missa 2 (sem duplicar no mesmo dia/horário)
+  const conflitosNaM2 = findAgentConflicts(m2Id, s2Idx, slot1.nome);
+
+  const erros = [];
+  if (conflitosNaM1.length > 0) {
+    erros.push(`<strong>${escapeHtml(conflitosNaM1[0].agente)}</strong> já está escalado em <strong>${escapeHtml(conflitosNaM1[0].missaInfo)}</strong> (${escapeHtml(conflitosNaM1[0].posicao)}).`);
+  }
+  if (conflitosNaM2.length > 0) {
+    erros.push(`<strong>${escapeHtml(conflitosNaM2[0].agente)}</strong> já está escalado em <strong>${escapeHtml(conflitosNaM2[0].missaInfo)}</strong> (${escapeHtml(conflitosNaM2[0].posicao)}).`);
+  }
+
+  if (erros.length > 0) {
+    conflictBox.style.display = "block";
+    conflictBox.innerHTML = `⚠️ <strong>Troca Bloqueada (Duplicidade de Horário):</strong><br/>${erros.join("<br/>")}`;
+    btnConfirmar.disabled = true;
+  } else {
+    conflictBox.style.display = "none";
+    conflictBox.innerHTML = "";
+    btnConfirmar.disabled = false;
+  }
+}
+
+function executarTrocaDeMissa(e) {
+  e.preventDefault();
+  const m1Id = Number(document.getElementById("swapMissa1Select").value);
+  const s1Idx = Number(document.getElementById("swapSlot1Select").value);
+  const m2Id = Number(document.getElementById("swapMissa2Select").value);
+  const s2Idx = Number(document.getElementById("swapSlot2Select").value);
+  const motivo = document.getElementById("swapMotivo").value.trim() || "Troca de dia/horário entre agentes";
+
+  if (m1Id === m2Id && s1Idx === s2Idx) {
+    showToast("Selecione duas posições diferentes para trocar.", true);
+    return;
+  }
+
+  const m1 = appState.missas.find(m => m.id === m1Id);
+  const m2 = appState.missas.find(m => m.id === m2Id);
+  if (!m1 || !m2) return;
+
+  const slot1 = m1.slots[s1Idx];
+  const slot2 = m2.slots[s2Idx];
+
+  if (!slot1.nome && !slot2.nome) {
+    showToast("Pelo menos uma das posições precisa ter um agente escalado.", true);
+    return;
+  }
+
+  if (normalizeText(slot1.nome) === normalizeText(slot2.nome)) {
+    showToast("Os dois horários já estão com o mesmo agente.", true);
+    return;
+  }
+
+  // Validação dupla de conflito
+  const c1 = findAgentConflicts(m1Id, s1Idx, slot2.nome);
+  const c2 = findAgentConflicts(m2Id, s2Idx, slot1.nome);
+  if (c1.length > 0 || c2.length > 0) {
+    atualizarPreviewTroca();
+    showToast("Bloqueado: um dos agentes já está escalado no horário de destino!", true);
+    return;
+  }
+
+  const agente1Anterior = slot1.nome;
+  const agente2Anterior = slot2.nome;
+
+  // Efetua a troca cruzada (um vai no lugar do outro)
+  slot1.original = agente1Anterior || "(Vaga Livre)";
+  slot1.nome = agente2Anterior;
+  slot1.isSwap = true;
+  slot1.isSub = false;
+
+  slot2.original = agente2Anterior || "(Vaga Livre)";
+  slot2.nome = agente1Anterior;
+  slot2.isSwap = true;
+  slot2.isSub = false;
+
+  appState.substituicoes.unshift({
+    id: Date.now(),
+    tipo: "TROCA_MISSA",
+    dataRegistro: new Date().toLocaleDateString("pt-BR"),
+    m1Id,
+    s1Idx,
+    m1Label: `${m1.diaSemana} ${m1.data} (${m1.horario})`,
+    agente1: agente1Anterior || "(Vaga Livre)",
+    m2Id,
+    s2Idx,
+    m2Label: `${m2.diaSemana} ${m2.data} (${m2.horario})`,
+    agente2: agente2Anterior || "(Vaga Livre)",
+    motivo
+  });
+
+  document.getElementById("swapMotivo").value = "";
+  saveState();
+  renderEscala();
+  renderSubstituicoes();
+  renderPessoas();
+  carregarVagasSwap(1);
+  carregarVagasSwap(2);
+  showToast(`Troca realizada: ${agente1Anterior || "Livre"} ⇄ ${agente2Anterior || "Livre"}!`);
+}
+
+/* MODO 2: SUBSTITUIÇÃO SIMPLES */
+function carregarVagasMissaSub() {
+  const missaId = Number(document.getElementById("subMissaSelect").value);
+  const missa = appState.missas.find(m => m.id === missaId);
+  const slotSel = document.getElementById("subSlotSelect");
+  slotSel.innerHTML = "";
+  if (!missa) return;
+
+  missa.slots.forEach((s, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    const label = s.nome ? s.nome : "(Vaga Livre)";
+    opt.textContent = `Agente ${idx + 1}: ${label}`;
+    slotSel.appendChild(opt);
+  });
+
+  slotSel.onchange = atualizarOpcoesSubstituto;
+  atualizarOpcoesSubstituto();
+}
+
+function atualizarOpcoesSubstituto() {
+  const missaId = Number(document.getElementById("subMissaSelect").value);
+  const slotIdx = Number(document.getElementById("subSlotSelect").value);
+  const novoSel = document.getElementById("subNovoAgenteSelect");
+  novoSel.innerHTML = "";
+
+  appState.pessoas.forEach(p => {
+    const conflicts = findAgentConflicts(missaId, slotIdx, p.apelido);
+    const isBusy = conflicts.length > 0;
+    const opt = document.createElement("option");
+    opt.value = p.apelido;
+    opt.disabled = isBusy;
+    opt.textContent = isBusy
+      ? `${p.codigo} - ${p.apelido} [INDISPONÍVEL - JÁ NESTA MISSA/HORÁRIO]`
+      : `${p.codigo} - ${p.apelido} (${p.nomeCompleto})`;
+    novoSel.appendChild(opt);
+  });
+}
+
+function registrarSubstituicao(e) {
+  e.preventDefault();
+  const missaId = Number(document.getElementById("subMissaSelect").value);
+  const slotIdx = Number(document.getElementById("subSlotSelect").value);
+  const novoAgente = document.getElementById("subNovoAgenteSelect").value;
+  const motivo = document.getElementById("subMotivo").value.trim() || "Substituição avulsa";
+
+  const missa = appState.missas.find(m => m.id === missaId);
+  if (!missa) return;
+
+  const conflicts = findAgentConflicts(missaId, slotIdx, novoAgente);
+  if (conflicts.length > 0) {
+    const c = conflicts[0];
+    showToast(`Bloqueado: ${c.agente} já está escalado nesta mesma missa e horário (${c.posicao})!`, true);
+    return;
+  }
+
+  const slot = missa.slots[slotIdx];
+  const saiu = slot.nome || "(Vaga Livre)";
+
+  if (normalizeText(saiu) === normalizeText(novoAgente)) {
+    showToast("O agente substituto já ocupa esta posição.", true);
+    return;
+  }
+
+  appState.substituicoes.unshift({
+    id: Date.now(),
+    tipo: "SUBSTITUICAO",
+    dataRegistro: new Date().toLocaleDateString("pt-BR"),
+    missaId: missa.id,
+    missaLabel: `${missa.diaSemana} ${missa.data} (${missa.horario})`,
+    slotIdx,
+    saiu,
+    entrou: novoAgente,
+    motivo
+  });
+
+  slot.original = saiu;
+  slot.nome = novoAgente;
+  slot.isSub = true;
+  slot.isSwap = false;
+
+  document.getElementById("subMotivo").value = "";
+  saveState();
+  renderEscala();
+  renderSubstituicoes();
+  renderPessoas();
+  carregarVagasMissaSub();
+  showToast(`Substituição registrada: ${saiu} ➔ ${novoAgente}`);
+}
+
+function desfazerSubstituicao(subId) {
+  const sub = appState.substituicoes.find(s => s.id === subId);
+  if (!sub) return;
+  if (!confirm("Deseja desfazer esta movimentação e restaurar os agentes originais na escala?")) return;
+
+  if (sub.tipo === "TROCA_MISSA") {
+    const val1 = sub.agente1 === "(Vaga Livre)" ? "" : sub.agente1;
+    const val2 = sub.agente2 === "(Vaga Livre)" ? "" : sub.agente2;
+
+    const c1 = findAgentConflicts(sub.m1Id, sub.s1Idx, val1);
+    const c2 = findAgentConflicts(sub.m2Id, sub.s2Idx, val2);
+    if (c1.length > 0 || c2.length > 0) {
+      showToast("Não é possível desfazer: um dos agentes já ocupa outra vaga nesse mesmo horário.", true);
+      return;
+    }
+
+    const m1 = appState.missas.find(m => m.id === sub.m1Id);
+    const m2 = appState.missas.find(m => m.id === sub.m2Id);
+    if (m1 && m1.slots[sub.s1Idx]) {
+      m1.slots[sub.s1Idx].nome = val1;
+      m1.slots[sub.s1Idx].original = "";
+      m1.slots[sub.s1Idx].isSwap = false;
+      m1.slots[sub.s1Idx].isSub = false;
+    }
+    if (m2 && m2.slots[sub.s2Idx]) {
+      m2.slots[sub.s2Idx].nome = val2;
+      m2.slots[sub.s2Idx].original = "";
+      m2.slots[sub.s2Idx].isSwap = false;
+      m2.slots[sub.s2Idx].isSub = false;
+    }
+  } else {
+    const originalValue = sub.saiu === "(Vaga Livre)" ? "" : sub.saiu;
+    const conflicts = findAgentConflicts(sub.missaId, sub.slotIdx, originalValue);
+    if (conflicts.length > 0) {
+      const c = conflicts[0];
+      showToast(`Não é possível desfazer: ${c.agente} agora ocupa ${c.posicao} nesta mesma missa/horário.`, true);
+      return;
+    }
+
+    const missa = appState.missas.find(m => m.id === sub.missaId);
+    if (missa && missa.slots[sub.slotIdx]) {
+      missa.slots[sub.slotIdx].nome = originalValue;
+      missa.slots[sub.slotIdx].original = "";
+      missa.slots[sub.slotIdx].isSub = false;
+      missa.slots[sub.slotIdx].isSwap = false;
+    }
+  }
+
+  appState.substituicoes = appState.substituicoes.filter(s => s.id !== subId);
+  saveState();
+  renderEscala();
+  renderSubstituicoes();
+  renderPessoas();
+  populateSubstituicaoForm();
+  showToast("Movimentação desfeita com sucesso!");
+}
+
+function renderSubstituicoes() {
+  const tbody = document.getElementById("tabelaSubsBody");
+  tbody.innerHTML = "";
+
+  if (appState.substituicoes.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhuma troca ou substituição registrada ainda.</td></tr>`;
+    return;
+  }
+
+  appState.substituicoes.forEach(s => {
+    const tr = document.createElement("tr");
+    if (s.tipo === "TROCA_MISSA") {
+      tr.innerHTML = `
+        <td>${escapeHtml(s.dataRegistro)}</td>
+        <td><span class="badge-swap">🔁 Troca de Missa</span></td>
+        <td style="line-height:1.45;">
+          <strong>${escapeHtml(s.agente1)}</strong> (${escapeHtml(s.m1Label)}) <span style="color:var(--accent);">⇄</span>
+          <strong>${escapeHtml(s.agente2)}</strong> (${escapeHtml(s.m2Label)})
+        </td>
+        <td>${escapeHtml(s.motivo)}</td>
+        <td style="text-align:right;">
+          <button class="btn btn-outline btn-sm" onclick="desfazerSubstituicao(${s.id})">↺ Desfazer</button>
+        </td>
+      `;
+    } else {
+      tr.innerHTML = `
+        <td>${escapeHtml(s.dataRegistro)}</td>
+        <td><span class="badge-sub">🔄 Substituição</span></td>
+        <td>
+          <strong>${escapeHtml(s.missaLabel)}</strong> (Agente ${s.slotIdx + 1}):
+          <span style="color:#FCA5A5;">${escapeHtml(s.saiu)}</span> ➔
+          <span style="color:#6EE7B7;"><strong>${escapeHtml(s.entrou)}</strong></span>
+        </td>
+        <td>${escapeHtml(s.motivo)}</td>
+        <td style="text-align:right;">
+          <button class="btn btn-outline btn-sm" onclick="desfazerSubstituicao(${s.id})">↺ Desfazer</button>
+        </td>
+      `;
+    }
+    tbody.appendChild(tr);
+  });
+}
+
+/* =========================================================
+   10. EXPORTAR E IMPORTAR BACKUP (.JSON)
+   ========================================================= */
+function exportBackupJSON() {
+  const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "escala-acolhida-sao-cristovao-backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Backup exportado com sucesso!");
+}
+
+function importBackupJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!parsed.missas || !parsed.pessoas) throw new Error("Arquivo inválido");
+      appState = parsed;
+      saveState();
+      initUI();
+      showToast("Backup restaurado com sucesso!");
+    } catch (err) {
+      alert("Erro ao importar arquivo JSON. Verifique se é um backup válido deste aplicativo.");
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function initUI() {
+  document.getElementById("escalaTituloInput").value = appState.titulo;
+  document.getElementById("escalaBannerTitle").textContent = appState.titulo;
+  document.getElementById("escalaObsInput").value = appState.obs;
+  document.getElementById("escalaObsPrint").textContent = appState.obs;
+
+  refreshAgenteFilterDropdown();
+  resetFormPessoa();
+  renderPessoas();
+  renderMissas();
+  renderEscala();
+  renderSubstituicoes();
+  updateKPIs();
+}
+
+loadState();
+initUI();
+</script>
+</body>
+</html>
